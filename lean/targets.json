@@ -24,6 +24,30 @@
           "value": "解决此猜想将确定每个临界参数的素数阈值是否唯一，把原文记载的上界二加强为唯一性，并确定每个临界参数是否恰对应两个极丰数。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity guard excludes index zero, and primality excludes arguments zero and one. Critical-set membership implies a positive real parameter, so zero and negative parameters cannot satisfy the antecedent. The upper endpoint of the critical set is included.",
+        "correspondence": {
+          "conclusion": "For each parameter satisfying that antecedent, there exists exactly one positive index whose root is prime. The Lean conclusion quantifies uniquely over the index and existentially over a prime representing the root at that index.",
+          "correspondence": "At a fixed positive index the source function is strictly decreasing on arguments larger than one and takes each positive value once. A natural prime, coerced to the real numbers, is above one, so its equality to the function level is equivalent to its being the source root.",
+          "definitions": "For an argument exceeding one, the function divides the natural logarithm of one plus the reciprocal of the sum of powers through the index by the natural logarithm of the argument. Equation Seven specifies the unique real root at each positive index.",
+          "hypotheses": "The parameter ranges over the real numbers with an antecedent asserting membership in the critical set. A witness to membership is a natural prime and a positive integer index whose function value equals the parameter.",
+          "reviewer": "site-review-x75aO1E4pW3KMrDD6n7EZlO8CtJZHj_ZdNgq78-8btY",
+          "scope": "The target captures the unconditional conjecture of Section Two. The previously established bound of two is context. Section Eight’s separate upper-bound question concerns the count of proper GA1 numbers.",
+          "source_statement": "Section Two on printed page eight, in the final paragraph following Equation Ten, states that a critical parameter is expected to have just one prime threshold. Printed page seven and the earlier paragraph on page eight supply the definitions."
+        },
+        "dependencies": "The Lean target imports Mathlib for natural primality, real logarithms and finite sums. The paper’s monotonicity and root definitions justify translating the root test. The conjecture has no hypothesis from the six exponentials theorem or the Riemann hypothesis.",
+        "domains": "The parameter and function argument are real. The prime is a natural number, coerced to a real only for evaluating the function. The natural index is at least one, giving precisely the positive integer domain.",
+        "evidence": {
+          "audit_sha256": "01ce42cbb7c455fde0a3b00e82cc333c258e60c5ad571a1ba205040c36320d3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "baa971ce898a5d53af347479bd1428f3aae03b8243a50d81efbfc1aa09f917ac"
+        },
+        "nonvacuity": "The paper identifies the value at the prime two and layer one as a member and as the maximum of the critical set. Membership supplies at least one eligible index for every parameter covered by the conjecture.",
+        "preparer": "site-publication-70873b5c0c5b50bbd3890f0529a2c51db514f811",
+        "reviewer": "site-review-x75aO1E4pW3KMrDD6n7EZlO8CtJZHj_ZdNgq78-8btY",
+        "source_sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf",
+        "target_digest": "782fcbb49f050c08ef5737603701628ba42bdfe076b16b3f2b6c3f924fd93368"
+      },
       "source": {
         "authors": [
           "Geoffrey Caveney",
@@ -36,7 +60,7 @@
         "revision": "70873b5c0c5b50bbd3890f0529a2c51db514f811",
         "sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "782fcbb49f050c08ef5737603701628ba42bdfe076b16b3f2b6c3f924fd93368"
     }
   }

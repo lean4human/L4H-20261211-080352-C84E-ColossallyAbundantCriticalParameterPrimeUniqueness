@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the sum has one term. On the admissible domain the power sum and the logarithmic denominator are positive.",
+      "clause": "threshold-function",
+      "conclusion": "The numerator is the natural logarithm of one plus the reciprocal of the finite power sum, and the denominator is the natural logarithm of the argument.",
+      "definitions": "The finite range starts at zero, so adding one to each exponent produces exactly the powers from one through the index.",
+      "dependencies": "The target uses Mathlib’s real logarithm, natural exponentiation and finite sum over a finite range.",
+      "hypotheses": "At both uses of this function in the target, the arguments are a coerced natural prime and a positive natural index.",
+      "nonvacuity": "The natural prime two and the positive index one provide a concrete admissible evaluation of the defining function.",
+      "quantifiers": "The function is defined for each positive integer index and each real argument greater than one.",
+      "scope_and_credit": "This is the function defined immediately before Equation Seven on page seven of the fixed paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root test excludes zero and one through the natural prime predicate. The source root domain excludes one strictly.",
+      "clause": "prime-root-test",
+      "conclusion": "If the source root is prime it supplies a Lean witness. Conversely, a prime witness satisfies the root equation in the source domain and equals the unique root.",
+      "definitions": "The root is the number at which the function for that same index takes the parameter value, as in Equation Seven.",
+      "dependencies": "The paper records the positive image and strict decrease of the function in its first argument, so the root exists and is unique.",
+      "hypotheses": "The equation in the predicate is considered under the positive index guard. A natural prime becomes a real number greater than one.",
+      "nonvacuity": "At the parameter attained by the prime two in the first layer, that prime is the corresponding root.",
+      "quantifiers": "For each positive real parameter and each positive integer index, the paper specifies one real root above one.",
+      "scope_and_credit": "Equation Seven and the strict decrease used in the proof of Lemma One support this representation of the authors’ root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum critical parameter is included. Zero and negative values are excluded because the function is positive on the admissible domain.",
+      "clause": "critical-set-membership",
+      "conclusion": "The antecedent is equivalent in both directions to membership in the source’s critical set, without any restriction to a subset of its members.",
+      "definitions": "Membership in the critical set means being a function value at a natural prime and at an integer index of at least one.",
+      "dependencies": "Membership is encoded through ordinary existential quantifiers and equality using the locally defined function.",
+      "hypotheses": "The first witness must be prime and the second must be positive. The function value must equal the quantified parameter.",
+      "nonvacuity": "The paper gives the value at prime two and index one as the maximum of the critical set, which supplies an explicit member.",
+      "quantifiers": "The target quantifies over all real parameters and puts an existential pair of natural numbers in the antecedent.",
+      "scope_and_credit": "Section Two defines this critical set on printed page eight before Equation Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero cannot qualify. Two different positive indices with prime witnesses for the same critical parameter would falsify the uniqueness conclusion.",
+      "clause": "unique-layer",
+      "conclusion": "The conclusion asserts exactly one eligible index. The prime witness is nested within the index predicate, so the scope of uniqueness matches the source.",
+      "definitions": "An eligible index has a natural prime whose function value at that index is the parameter. This is the paper’s prime root criterion.",
+      "dependencies": "The positive-index root equivalence justifies the prime-witness form. The reported bound of two is a separate weaker theorem.",
+      "hypotheses": "Membership supplies existence of at least one eligible index. The statement does not assume a bound on the index or the Riemann hypothesis.",
+      "nonvacuity": "There is at least one eligible index for every member of the critical set by definition, so the conjecture is not an empty uniqueness test.",
+      "quantifiers": "For every real parameter in the critical set, the unique-existence quantifier ranges over natural indices with a positivity guard.",
+      "scope_and_credit": "Caveney, Nicolas and Sondow state this conjectural direction after Equation Ten. Their reference to Erdős and Nicolas credits the two-index upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arguments zero and one and index zero are ruled out by the guards. The source’s convention assigning infinity to the zeroth root lies outside the target.",
+      "clause": "domain-and-assumptions",
+      "conclusion": "The proposition states unconditional uniqueness of the positive index with a prime root at each critical real parameter.",
+      "definitions": "The local function uses the real natural logarithm and primes are interpreted through the natural prime predicate.",
+      "dependencies": "The domain restrictions come from primality, index positivity and the critical-set definition, with no additional analytic hypothesis.",
+      "hypotheses": "The antecedent is the sole external restriction. It implies a positive parameter and uses the same guard on the index as the conclusion.",
+      "nonvacuity": "The explicit source member from prime two and index one demonstrates that the critical set is nonempty.",
+      "quantifiers": "Only critical real parameters are required to satisfy the conclusion. The possible prime and index witnesses are natural numbers.",
+      "scope_and_credit": "These are the domains of Section Two. The question of counting proper GA1 numbers in Section Eight has a separate target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "baa971ce898a5d53af347479bd1428f3aae03b8243a50d81efbfc1aa09f917ac",
+  "repository": "lean4human/L4H-20261211-080352-C84E-ColossallyAbundantCriticalParameterPrimeUniqueness",
+  "reviewer_operation": "site-review-x75aO1E4pW3KMrDD6n7EZlO8CtJZHj_ZdNgq78-8btY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses cover the function on its intended domain, the inverse root and its prime test, the exact critical-set antecedent, the universal and unique-existence quantifiers, and the unconditional domain assumptions. The prime-witness formulation preserves both directions of the root test using strict decrease and primality. The paper’s bound of two and the counts of colossally abundant numbers supply context, while the conjecture requires existence and uniqueness of the layer for every critical parameter.",
+  "source_digest": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf",
+  "target_id": "proposition"
+}

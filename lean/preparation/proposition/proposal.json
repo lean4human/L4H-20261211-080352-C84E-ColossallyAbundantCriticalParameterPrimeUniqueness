@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $t>1$ and positive integer $k$, define\n\n$$\nF(t,k)=\\frac{\\log\\left(1+\\frac{1}{t+t^2+\\cdots+t^k}\\right)}{\\log t}.\n$$",
+      "id": "threshold-function",
+      "lean_fragment": "  let F : ℝ → ℕ → ℝ := fun t k =>\n    Real.log (1 + 1 / (Finset.sum (Finset.range k) (fun i : ℕ => t ^ (i + 1)))) /\n      Real.log t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\varepsilon>0$ and each $k\\ge 1$, let $x_k(\\varepsilon)>1$ be the unique real solution of $F(x_k(\\varepsilon),k)=\\varepsilon$.",
+      "id": "prime-root-test",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ F (p : ℝ) k = ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the set of critical parameters\n\n$$\nE=\\{F(p,k): p\\text{ is prime},\\ k\\in\\mathbb{Z}_{\\ge 1}\\}.\n$$",
+      "id": "critical-set-membership",
+      "lean_fragment": "∀ ε : ℝ,\n    (∃ p k : ℕ, Nat.Prime p ∧ 1 ≤ k ∧ F (p : ℝ) k = ε) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture that for every $\\varepsilon\\in E$ there is exactly one positive integer $k$ for which $x_k(\\varepsilon)$ is a prime number. Equivalently,\n\n$$\n\\forall\\varepsilon\\in E,\\quad \\exists! k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ \\exists p\\text{ prime with } F(p,k)=\\varepsilon.\n$$",
+      "id": "unique-layer",
+      "lean_fragment": "∃! k : ℕ, 1 ≤ k ∧ ∃ p : ℕ, Nat.Prime p ∧ F (p : ℝ) k = ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All logarithms are natural. Primes are natural-number primes and the indices are positive integers. The real parameter is required to belong to the set of critical parameters defined in the statement. The conjecture is unconditional.",
+      "id": "domain-and-assumptions",
+      "lean_fragment": "∀ ε : ℝ,\n    (∃ p k : ℕ, Nat.Prime p ∧ 1 ≤ k ∧ F (p : ℝ) k = ε) →\n      ∃! k : ℕ, 1 ≤ k ∧ ∃ p : ℕ, Nat.Prime p ∧ F (p : ℝ) k = ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-70873b5c0c5b50bbd3890f0529a2c51db514f811",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the critical set by the existence of a prime and a positive index with the specified function value. It asks for uniqueness of the index, using the paper’s unique real root at each fixed index to preserve the prime threshold condition.",
+      "credit": "Geoffrey Caveney, Jean-Louis Nicolas and Jonathan Sondow state this conjectural formulation in the second version of On SA, CA, and GA numbers. They cite Paul Erdős and Jean-Louis Nicolas for the upper bound of two prime thresholds, from the six exponentials theorem.",
+      "motivation": "A critical parameter can allow two or four colossally abundant numbers. Prime thresholds determine which case occurs. The conjecture asks whether every critical parameter gives exactly two such numbers.",
+      "statement": "For real $t>1$ and positive integer $k$, define\n\n$$\nF(t,k)=\\frac{\\log\\left(1+\\frac{1}{t+t^2+\\cdots+t^k}\\right)}{\\log t}.\n$$\n\nFor every $\\varepsilon>0$ and each $k\\ge 1$, let $x_k(\\varepsilon)>1$ be the unique real solution of $F(x_k(\\varepsilon),k)=\\varepsilon$. Define the set of critical parameters\n\n$$\nE=\\{F(p,k): p\\text{ is prime},\\ k\\in\\mathbb{Z}_{\\ge 1}\\}.\n$$\n\nProve the conjecture that for every $\\varepsilon\\in E$ there is exactly one positive integer $k$ for which $x_k(\\varepsilon)$ is a prime number. Equivalently,\n\n$$\n\\forall\\varepsilon\\in E,\\quad \\exists! k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ \\exists p\\text{ prime with } F(p,k)=\\varepsilon.\n$$\n\nThe authors report that the six exponentials theorem gives an upper bound of two such indices.",
+      "title": "Prime threshold uniqueness for critical parameters of colossally abundant numbers"
+    },
+    "zh": {
+      "contribution": "Lean 目标用自然数素数与正整数指标给出指定函数值来表达临界集合，并要求这样的指标唯一。原文在固定指标处的实根唯一，因此该等式准确保留了实根为素数的条件。",
+      "credit": "Geoffrey Caveney、Jean-Louis Nicolas 和 Jonathan Sondow 在《On SA, CA, and GA numbers》第二版陈述了这一猜想表述。他们引用 Paul Erdős 和 Jean-Louis Nicolas 的结果，将至多两个素数阈值的上界归于六指数定理。",
+      "motivation": "一个临界参数可对应两个或四个极丰数，具体个数取决于素数阈值。这个猜想问每个临界参数是否恰好对应两个极丰数。",
+      "statement": "对实数 $t>1$ 和正整数 $k$，定义\n\n$$\nF(t,k)=\\frac{\\log\\left(1+\\frac{1}{t+t^2+\\cdots+t^k}\\right)}{\\log t}.\n$$\n\n对每个 $\\varepsilon>0$ 及每个 $k\\ge 1$，设 $x_k(\\varepsilon)>1$ 为方程 $F(x_k(\\varepsilon),k)=\\varepsilon$ 的唯一实数解。定义临界参数集合\n\n$$\nE=\\{F(p,k): p\\text{ 为素数},\\ k\\in\\mathbb{Z}_{\\ge 1}\\}.\n$$\n\n证明如下猜想。对于每个 $\\varepsilon\\in E$，恰有一个正整数 $k$ 使 $x_k(\\varepsilon)$ 为素数。等价地，\n\n$$\n\\forall\\varepsilon\\in E,\\quad \\exists! k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{使得存在素数 }p\\text{ 满足 }F(p,k)=\\varepsilon.\n$$\n\n原作者指出，六指数定理给出的此类指标个数上界为二。",
+      "title": "极丰数临界参数的素数阈值唯一性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080352-C84E-ColossallyAbundantCriticalParameterPrimeUniqueness",
+  "review_scope": {
+    "boundary_cases": "The positivity guard excludes index zero, and primality excludes arguments zero and one. Critical-set membership implies a positive real parameter, so zero and negative parameters cannot satisfy the antecedent. The upper endpoint of the critical set is included.",
+    "correspondence": {
+      "conclusion": "For each parameter satisfying that antecedent, there exists exactly one positive index whose root is prime. The Lean conclusion quantifies uniquely over the index and existentially over a prime representing the root at that index.",
+      "correspondence": "At a fixed positive index the source function is strictly decreasing on arguments larger than one and takes each positive value once. A natural prime, coerced to the real numbers, is above one, so its equality to the function level is equivalent to its being the source root.",
+      "definitions": "For an argument exceeding one, the function divides the natural logarithm of one plus the reciprocal of the sum of powers through the index by the natural logarithm of the argument. Equation Seven specifies the unique real root at each positive index.",
+      "hypotheses": "The parameter ranges over the real numbers with an antecedent asserting membership in the critical set. A witness to membership is a natural prime and a positive integer index whose function value equals the parameter.",
+      "reviewer": "site-review-x75aO1E4pW3KMrDD6n7EZlO8CtJZHj_ZdNgq78-8btY",
+      "scope": "The target captures the unconditional conjecture of Section Two. The previously established bound of two is context. Section Eight’s separate upper-bound question concerns the count of proper GA1 numbers.",
+      "source_statement": "Section Two on printed page eight, in the final paragraph following Equation Ten, states that a critical parameter is expected to have just one prime threshold. Printed page seven and the earlier paragraph on page eight supply the definitions."
+    },
+    "dependencies": "The Lean target imports Mathlib for natural primality, real logarithms and finite sums. The paper’s monotonicity and root definitions justify translating the root test. The conjecture has no hypothesis from the six exponentials theorem or the Riemann hypothesis.",
+    "domains": "The parameter and function argument are real. The prime is a natural number, coerced to a real only for evaluating the function. The natural index is at least one, giving precisely the positive integer domain.",
+    "nonvacuity": "The paper identifies the value at the prime two and layer one as a member and as the maximum of the critical set. Membership supplies at least one eligible index for every parameter covered by the conjecture.",
+    "preparer": "site-publication-70873b5c0c5b50bbd3890f0529a2c51db514f811",
+    "reviewer": "site-review-x75aO1E4pW3KMrDD6n7EZlO8CtJZHj_ZdNgq78-8btY",
+    "source_sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf",
+    "target_digest": "782fcbb49f050c08ef5737603701628ba42bdfe076b16b3f2b6c3f924fd93368"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Caveney",
+      "Jean-Louis Nicolas",
+      "Jonathan Sondow"
+    ],
+    "locator": "On SA, CA, and GA numbers, version two of the arXiv preprint dated 17 July 2012, Section Two, pages seven through nine. The conjecture is stated in the final paragraph of page eight following Equation Ten. The function and roots are defined on page seven immediately before and in Equation Seven, and the critical parameter set is defined on page eight.",
+    "path": "README.md",
+    "prior_credit": "The cited formulation is stated by Geoffrey Caveney, Jean-Louis Nicolas and Jonathan Sondow. For the upper bound of two prime thresholds, they cite Proposition Four of the 1975 paper Répartition des nombres superabondants by Paul Erdős and Jean-Louis Nicolas and the six exponentials theorem. The source credits Ramanujan for introducing colossally abundant numbers and Alaoglu and Erdős for their rediscovery.",
+    "revision": "70873b5c0c5b50bbd3890f0529a2c51db514f811",
+    "sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf"
+  },
+  "source_digest": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf",
+  "sources": {
+    "README.md": {
+      "sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let F : ℝ → ℕ → ℝ := fun t k =>\n    Real.log (1 + 1 / (Finset.sum (Finset.range k) (fun i : ℕ => t ^ (i + 1)))) /\n      Real.log t\n  ∀ ε : ℝ,\n    (∃ p k : ℕ, Nat.Prime p ∧ 1 ≤ k ∧ F (p : ℝ) k = ε) →\n      ∃! k : ℕ, 1 ≤ k ∧ ∃ p : ℕ, Nat.Prime p ∧ F (p : ℝ) k = ε\n",
+    "state": "preparing",
+    "target_digest": "782fcbb49f050c08ef5737603701628ba42bdfe076b16b3f2b6c3f924fd93368"
+  },
+  "target_id": "proposition"
+}
