@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080352-C84E-ColossallyAbundantCriticalParameterPrimeUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $t>1$ and positive integer $k$, define\n\n$$\nF(t,k)=\\frac{\\log\\left(1+\\frac{1}{t+t^2+\\cdots+t^k}\\right)}{\\log t}.\n$$\n\nFor every $\\varepsilon>0$ and each $k\\ge 1$, let $x_k(\\varepsilon)>1$ be the unique real solution of $F(x_k(\\varepsilon),k)=\\varepsilon$. Define the set of critical parameters\n\n$$\nE=\\{F(p,k): p\\text{ is prime},\\ k\\in\\mathbb{Z}_{\\ge 1}\\}.\n$$\n\nProve the conjecture that for every $\\varepsilon\\in E$ there is exactly one positive integer $k$ for which $x_k(\\varepsilon)$ is a prime number. Equivalently,\n\n$$\n\\forall\\varepsilon\\in E,\\quad \\exists! k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ \\exists p\\text{ prime with } F(p,k)=\\varepsilon.\n$$\n\nThe authors report that the six exponentials theorem gives an upper bound of two such indices.",
+          "title": "Prime threshold uniqueness for critical parameters of colossally abundant numbers",
+          "value": "Resolving this conjecture would determine whether each critical parameter has a unique prime threshold, sharpening the reported upper bound of two and determining whether each such parameter yields exactly two colossally abundant numbers."
+        },
+        "zh": {
+          "statement": "对实数 $t>1$ 和正整数 $k$，定义\n\n$$\nF(t,k)=\\frac{\\log\\left(1+\\frac{1}{t+t^2+\\cdots+t^k}\\right)}{\\log t}.\n$$\n\n对每个 $\\varepsilon>0$ 及每个 $k\\ge 1$，设 $x_k(\\varepsilon)>1$ 为方程 $F(x_k(\\varepsilon),k)=\\varepsilon$ 的唯一实数解。定义临界参数集合\n\n$$\nE=\\{F(p,k): p\\text{ 为素数},\\ k\\in\\mathbb{Z}_{\\ge 1}\\}.\n$$\n\n证明如下猜想。对于每个 $\\varepsilon\\in E$，恰有一个正整数 $k$ 使 $x_k(\\varepsilon)$ 为素数。等价地，\n\n$$\n\\forall\\varepsilon\\in E,\\quad \\exists! k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{使得存在素数 }p\\text{ 满足 }F(p,k)=\\varepsilon.\n$$\n\n原作者指出，六指数定理给出的此类指标个数上界为二。",
+          "title": "极丰数临界参数的素数阈值唯一性",
+          "value": "解决此猜想将确定每个临界参数的素数阈值是否唯一，把原文记载的上界二加强为唯一性，并确定每个临界参数是否恰对应两个极丰数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Caveney",
+          "Jean-Louis Nicolas",
+          "Jonathan Sondow"
+        ],
+        "locator": "On SA, CA, and GA numbers, version two of the arXiv preprint dated 17 July 2012, Section Two, pages seven through nine. The conjecture is stated in the final paragraph of page eight following Equation Ten. The function and roots are defined on page seven immediately before and in Equation Seven, and the critical parameter set is defined on page eight.",
+        "path": "README.md",
+        "prior_credit": "The cited formulation is stated by Geoffrey Caveney, Jean-Louis Nicolas and Jonathan Sondow. For the upper bound of two prime thresholds, they cite Proposition Four of the 1975 paper Répartition des nombres superabondants by Paul Erdős and Jean-Louis Nicolas and the six exponentials theorem. The source credits Ramanujan for introducing colossally abundant numbers and Alaoglu and Erdős for their rediscovery.",
+        "revision": "70873b5c0c5b50bbd3890f0529a2c51db514f811",
+        "sha256": "0a6f590c146376a113d5c67a1a59d6c9e250711e81c2f7e8170dfea5167d2daf"
+      },
+      "state": "preparing",
+      "target_digest": "782fcbb49f050c08ef5737603701628ba42bdfe076b16b3f2b6c3f924fd93368"
+    }
+  }
 }
